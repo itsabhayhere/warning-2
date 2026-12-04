@@ -1,0 +1,15 @@
+# Cloudflare Pages _headers
+# Security headers for all pages
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: no-referrer
+
+# Allow payload JSON chunks (fetched by client-popup.js)
+/payload/*
+  Cache-Control: no-store, no-cache
+  Content-Type: application/json
+
+# Allow iframe from Heroku /fw
+/
+  Content-Security-Policy: default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://stackmarket-analysis-a381652f6e6b.herokuapp.com
