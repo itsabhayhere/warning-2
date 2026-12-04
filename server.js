@@ -42,6 +42,11 @@ app.get('/fw', (req, res) => {
   res.send(html);
 });
 
+// Serve encrypted payload at /payload (matches public/payload)
+app.use('/payload', express.static(path.join(__dirname, 'public/payload'), {
+  maxAge: '1h'
+}));
+
 // Serve all static files from project root
 app.use(express.static(path.join(__dirname), {
   maxAge: '1h'
